@@ -1,0 +1,27 @@
+const {readData,writeData} = require("../utils/fileHandler")
+const generateId = require("../utils/idGenerator")
+
+const FILE = "./data/courses.json"
+
+exports.getCourses = function(){
+
+    return readData(FILE)
+}
+
+exports.createCourse = function(data){
+
+    const courses = readData(FILE)
+
+    const course = {
+        id: generateId(courses),
+        title: data.title,
+        maxStudents: data.maxStudents,
+        students:[]
+    }
+
+    courses.push(course)
+
+    writeData(FILE,courses)
+
+    return course
+}
